@@ -68,6 +68,9 @@
 <br>
 
 #### ScrollRectSnapEffect
+**`Index`** : 현재 스냅 된 인덱스 입니다. <br>
+**`Target`** : 현재 스냅 된 RectTransform 타겟 입니다. <br>
+**`OnSnapped`** : 스냅 시 호출되는 델리게이트 입니다. <br>
 **`SnapCurve`** : 스냅시 이동에 대한 애니메이션 커브입니다. <br>
 **`Items`** : 관리중인 아이템 입니다.<br>
 **`Snap(useAnimation)`** : 뷰포트의 중앙으로 스냅시킵니다. usAnimation을 통해 애니메이션 사용 여부를 결정 할 수 있습니다. <br>
