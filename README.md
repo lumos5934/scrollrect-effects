@@ -12,7 +12,8 @@
 
 #### Snap
 뷰포트의 중앙을 기준으로 Content 아래 자식들을 스냅 시킵니다.<br>
-`OnEnable()`될 때 드래그가 끝났을때 자동으로 스냅됩니다. 스크롤 바를 이용하는경우 별도의 이벤트 트리거 추가가 필요합니다.
+`OnEnable()`될 때 드래그가 끝났을때 자동으로 스냅됩니다. 스크롤 바를 이용하는경우 별도의 이벤트 트리거 추가가 필요합니다. <br>
+짧게 드래그해도 다음 페이지로 작동 할 수 있도록 `Flick` 기능을 제공 합니다. <br>
 
 
 <img width="350" height="92" alt="image" src="https://github.com/user-attachments/assets/4e58058e-155c-4442-aa5e-c23bac120c75" /> <br>
@@ -71,6 +72,9 @@
 **`Items`** : 관리중인 아이템 입니다.<br>
 **`Snap(useAnimation)`** : 뷰포트의 중앙으로 스냅시킵니다. usAnimation을 통해 애니메이션 사용 여부를 결정 할 수 있습니다. <br>
 **`Snap(target, useAnimation)`** : 특정 타겟으로 스냅시킵니다. usAnimation을 통해 애니메이션 사용 여부를 결정 할 수 있습니다. <br>
+**`Use Flick`** : 플릭 사용 여부 입니다. <br>
+**`Flick Max Duration`** : Flick 을 허용 할 최대 시간 입니다. <br>
+**`Flick Min Distance`** : Flick 을 허용 할 최소 거리 입니다. <br>
 
 <br>
 <br>
