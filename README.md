@@ -1,16 +1,15 @@
 # ScrollRect Effects
 스크롤뷰와 관련하여 pivot 이나 anchor, layout group 형태에 제한 받지 않고 스냅, 스케일 등의 기능을 제공합니다. 필요한 효과를 ScrollRect 가 있는 오브젝트에 추가 하면 바로 사용 할 수 있습니다.
 
-[ Usage ](#usage) <br>
-[ API ](#api) <br>
+
 
 <br>
 <br>
 
 
-## 🔧Usage
+## Usage
 
-#### Snap
+### Snap
 뷰포트의 중앙을 기준으로 Content 아래 자식들을 스냅 시킵니다.<br>
 `OnEnable()`될 때 드래그가 끝났을때 자동으로 스냅됩니다. 스크롤 바를 이용하는경우 별도의 이벤트 트리거 추가가 필요합니다. <br>
 짧게 드래그해도 다음 페이지로 작동 할 수 있도록 `Flick` 기능을 제공 합니다. <br>
@@ -24,7 +23,7 @@
 <br>
 
 
-#### Scale
+### Scale
 뷰포트의 중앙을 기준으로 Content 아래 자식들의 scale을 변경합니다. <br>
 
 <img width="326" height="190" alt="image" src="https://github.com/user-attachments/assets/986a1882-4fc2-4a78-b401-a8df252788cd" /> <br>
@@ -36,7 +35,7 @@
 <br>
 
 
-#### Rotation
+### Rotation
 뷰포트의 중앙을 기준으로 Content 아래 자식들의 rotation을 변경합니다. <br>
 `Use Mirror` 옵션을 통해 가로 혹은 세로로 반대 작용을 할 수 있고 방사형 구조에서는 보장되지 못합니다.
 
@@ -50,8 +49,8 @@
 <br>
 <br>
 
-## 📖API
-* #### ScrollRectEffectCore
+## API
+* ### ScrollRectEffectCore
 **`Effects`** : 사용중인 효과들 입니다. <br>
 **`Items`** : 관리중인 아이템 입니다.<br>
 **`UpdateItems()`** : 강제로 아이템들을 업데이트합니다.<br>
@@ -59,7 +58,7 @@
 <br>
 <br>
 
-#### ScrollRectEffect
+### ScrollRectEffect
 **`OnRefreshed(items)`** : 아이템들을 새로 생성했을때 실행됩니다. <br>
 **`OnUpdated(items)`** : 아이템들을 매프레임 업데이트 할때마다 실행됩니다. <br>
 
@@ -67,7 +66,7 @@
 <br>
 <br>
 
-#### ScrollRectSnapEffect
+### ScrollRectSnapEffect
 **`Index`** : 현재 스냅 된 인덱스 입니다. <br>
 **`Target`** : 현재 스냅 된 RectTransform 타겟 입니다. <br>
 **`OnSnapped`** : 스냅 시 호출되는 델리게이트 입니다. <br>
@@ -82,7 +81,7 @@
 <br>
 <br>
 
-#### ScrollRectLayoutEffect
+### ScrollRectLayoutEffect
 **`Curve`** : 각 효과들이 사용하는 애니메이션 커브입니다. <br>
 **`EffectDistanceX`** : 효과가 적용될 최대 X 거리입니다.<br>
 **`EffectDistanceY`** : 효과가 적용될 최대 Y 거리입니다. <br>
