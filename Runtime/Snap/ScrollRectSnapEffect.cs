@@ -12,22 +12,35 @@ namespace LLib
     {
         [SerializeField] private AnimationCurve _snapCurve = AnimationCurve.Linear(0, 0, 1, 1);
         [SerializeField] private float _snapDuration = 0.2f;
+        [SerializeField] private bool _useFlick = true;
+        [SerializeField] private float _flickMaxDuration = 0.3f;
+        [SerializeField] private float _flickMinDistance = 5f;
         
         private int _cachedChildCount;
         private Coroutine _snapCoroutine;
+        private RectTransform _dragStartTarget;
+        private float _dragStartTime;
         
+        
+        public int Index { get; private set; } = -1;
+        public RectTransform Target { get; private set; }
         
         public AnimationCurve SnapCurve
         {
-            get => _snapCurve;
-            set => _snapCurve = value;
+            get
+            {
+                return _snapCurve;
+            }
+            set
+            {
+                _snapCurve = value;
+            }
         }
         
         private RectTransform ViewPort => _scrollRect.viewport;
-        private RectTransform Content => _scrollRect.content;
-
+        private RectTransform Content =>  _scrollRect.content;
         
-        public event Action<RectTransform> OnSnapped;
+        public event Action<int, RectTransform> OnSnapped;
 
         
 
@@ -57,10 +70,23 @@ namespace LLib
 
                 _snapCoroutine = null;
             }
+
+            _effectCore.UpdateItems();
+
+            _dragStartTarget = FindCenterItem().RectTransform;
+            _dragStartTime = Time.unscaledTime;
         }
+
         
         public void OnEndDrag(PointerEventData eventData)
         {
+            if (_useFlick && TryGetFlickTarget(eventData, out var target))
+            {
+                StartSnapCoroutine(target);
+
+                return;
+            }
+
             Snap();
         }
 
@@ -75,7 +101,6 @@ namespace LLib
         }
         
         
-        
         public void Snap(bool useAnimation = true)
         {
             if (Content == null || 
@@ -86,21 +111,11 @@ namespace LLib
             LayoutRebuilder.ForceRebuildLayoutImmediate(_rectTransform);
 
             _effectCore.UpdateItems();
-            
-            ScrollItem centerItem = new();
-            centerItem.Distance = float.MaxValue;
-            
-            foreach (var item in _effectCore.Items)
-            {
-                if (item.IsActive && item.Distance < centerItem.Distance)
-                {
-                    centerItem = item;
-                }
-            }
+
+            var centerItem = FindCenterItem();
 
             if (centerItem.RectTransform != null)
             {
-                
                 StartSnapCoroutine(centerItem.RectTransform, useAnimation);
             }
         }
@@ -120,6 +135,67 @@ namespace LLib
             
             StartSnapCoroutine(target, useAnimation);
         }
+
+        private ScrollItem FindCenterItem()
+        {
+            ScrollItem centerItem = new();
+            centerItem.Distance = float.MaxValue;
+
+            foreach (var item in _effectCore.Items)
+            {
+                if (item.IsActive && item.Distance < centerItem.Distance)
+                {
+                    centerItem = item;
+                }
+            }
+
+            return centerItem;
+        }
+
+        private bool TryGetFlickTarget(PointerEventData eventData, out RectTransform target)
+        {
+            target = null;
+
+            if (_dragStartTarget == null)
+                return false;
+
+            if (Time.unscaledTime - _dragStartTime > _flickMaxDuration)
+                return false;
+
+            Vector2 delta = eventData.position - eventData.pressPosition;
+            float axisDelta = _scrollRect.horizontal ? delta.x : delta.y;
+
+            if (Mathf.Abs(axisDelta) < _flickMinDistance)
+                return false;
+
+            LayoutRebuilder.ForceRebuildLayoutImmediate(_rectTransform);
+
+            _effectCore.UpdateItems();
+
+            var items = _effectCore.Items.ToList();
+            int startIndex = items.FindIndex(item => item.RectTransform == _dragStartTarget);
+
+            if (startIndex < 0)
+                return false;
+
+            // 가로: 왼쪽으로 드래그 -> 다음 / 세로: 위로 드래그 -> 다음
+            bool toNext = _scrollRect.horizontal ? axisDelta < 0 : axisDelta > 0;
+            int step = toNext ? 1 : -1;
+
+            target = _dragStartTarget;
+
+            for (int i = startIndex + step; i >= 0 && i < items.Count; i += step)
+            {
+                if (items[i].IsActive)
+                {
+                    target = items[i].RectTransform;
+
+                    break;
+                }
+            }
+
+            return true;
+        }
         
         private void StartSnapCoroutine(RectTransform target, bool useAnimation = true)
         {
@@ -127,10 +203,31 @@ namespace LLib
             {
                 StopCoroutine(_snapCoroutine);
             }
-                
+
+            Target = target;
+            
+            int index = -1;
+            int i = 0;
+
+            foreach (var item in _effectCore.Items)
+            {
+                if (item.RectTransform == target)
+                {
+                    index = i;
+
+                    break;
+                }
+
+                i++;
+            }
+
+            Index = index;
+            
+            OnSnapped?.Invoke(Index, Target);
+            
             _snapCoroutine = StartCoroutine(SnapCoroutine(target, useAnimation));
         }
-
+        
         private IEnumerator SnapCoroutine(RectTransform target, bool useAnimation = true)
         {
             yield return new WaitForEndOfFrame();
@@ -163,12 +260,8 @@ namespace LLib
             Content.localPosition = snapPos;
             
             _scrollRect.velocity = Vector2.zero;
-            
-            OnSnapped?.Invoke(target);
-            
+
             _snapCoroutine = null;
         }
     }
 }
-
-
