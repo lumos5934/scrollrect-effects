@@ -1,6 +1,6 @@
 ﻿using UnityEditor;
 
-namespace LLib.Editor
+namespace LLib.UI.Editor
 {
     [CustomEditor(typeof(ScrollRectRotationEffect))]
     public class ScrollRectRotationEffectEditor : UnityEditor.Editor

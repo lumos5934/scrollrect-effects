@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace LLib
+namespace LLib.UI
 {
     public class ScrollRectScaleEffect : ScrollRectLayoutEffect
     {

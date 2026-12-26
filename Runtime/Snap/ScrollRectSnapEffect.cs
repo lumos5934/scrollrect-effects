@@ -6,7 +6,7 @@ using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
-namespace LLib
+namespace LLib.UI
 {
     public class ScrollRectSnapEffect : ScrollRectEffect, IEndDragHandler, IBeginDragHandler
     {

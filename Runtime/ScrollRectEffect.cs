@@ -3,7 +3,7 @@ using UnityEngine;
 using UnityEngine.UI;
 
 
-namespace LLib
+namespace LLib.UI
 {
     [RequireComponent(typeof(ScrollRectEffectCore))]
     public abstract class ScrollRectEffect : MonoBehaviour

@@ -1,6 +1,6 @@
 ﻿using UnityEngine;
 
-namespace LLib
+namespace LLib.UI
 {
     public abstract class ScrollRectLayoutEffect : ScrollRectEffect
     {
